@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"/c/Windows/System32/curl.exe\" -s http://localhost:8000/api/health)",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s http://localhost:8000/api/config)",
+      "Bash(\"/c/Users/shriran/Documents/hackathon/eval_tools/.venv/Scripts/python.exe\" -c \"import pathlib; pathlib.Path\\(r'c:/Users/shriran/Documents/hackathon/eval_tools/data'\\).mkdir\\(exist_ok=True\\); print\\('ok'\\)\")",
+      "Bash(EVALKIT_CONFIG=\"$\\(pwd\\)/evalkit.config.yaml\" \"./.venv/Scripts/python.exe\" -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --log-level info)",
+      "Bash(\"/c/Users/shriran/Documents/hackathon/eval_tools/.venv/Scripts/python.exe\" -c \"import time; time.sleep\\(3\\)\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s http://127.0.0.1:8000/api/health)",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s http://127.0.0.1:8000/api/config)",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -u reviewer:evalkit \"http://127.0.0.1:8000/api/sessions?page=1&page_size=3\" -o \"c:/Users/shriran/Documents/hackathon/eval_tools/.live_sessions.json\" -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(/c/Windows/System32/curl.exe -s -u reviewer:evalkit -X POST http://127.0.0.1:8000/api/eval-sets/entries -H 'Content-Type: application/json' -d '{ *)",
+      "Bash(/c/Users/shriran/Documents/hackathon/eval_tools/.venv/Scripts/python.exe -c ' *)",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -u reviewer:evalkit \"http://127.0.0.1:8000/api/eval-playbook/entries?agent_name=act\" -o \"c:/Users/shriran/Documents/hackathon/eval_tools/.pb_list.json\" -w \"list after capture %{http_code}\\\\n\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -o /dev/null -w \"EvalPlaybookPage %{http_code}\\\\n\" \"http://127.0.0.1:3000/src/components/EvalPlaybook/EvalPlaybookPage.jsx\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -o /dev/null -w \"App.jsx %{http_code}\\\\n\" \"http://127.0.0.1:3000/src/App.jsx\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -o /dev/null -w \"client.js %{http_code}\\\\n\" \"http://127.0.0.1:3000/src/api/client.js\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -o /dev/null -w \"frontend / %{http_code}\\\\n\" http://127.0.0.1:3000/)",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -u reviewer:evalkit -o /dev/null -w \"/api/eval-sets %{http_code}\\\\n\" \"http://127.0.0.1:8000/api/eval-sets\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -u reviewer:evalkit -o /dev/null -w \"/api/datasets \\(legacy alias\\) %{http_code}\\\\n\" \"http://127.0.0.1:8000/api/datasets\")",
+      "Bash(\"/c/Windows/System32/curl.exe\" -s -u reviewer:evalkit -o /dev/null -w \"/api/eval-playbook %{http_code}\\\\n\" \"http://127.0.0.1:8000/api/eval-playbook/entries?agent_name=act\")",
+      "Bash(python -c \"from backend.api import insights; from backend.api import datasets; from backend.api import eval_sets; from backend.config import models; from backend.checks.judge import judge_v2; from backend.adapters.storage import sqlite_adapter; print\\('import ok'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('backend/api/insights.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/api/datasets.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/api/eval_sets.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/config/models.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/checks/judge/judge_v2.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/adapters/storage/sqlite_adapter.py'\\).read\\(\\)\\); print\\('ast ok'\\)\")",
+      "Bash(docker compose *)",
+      "Bash(curl -s http://localhost:8000/api/health)",
+      "Bash(docker exec *)",
+      "Bash(curl -s -u admin:admin -X POST http://localhost:8000/api/insights/generate -H \"content-type: application/json\" -d '{\"message_id\":\"smoke-1\",\"agent_name\":\"act\",\"label\":\"bad\",\"user_input\":\"draw a chair\",\"agent_output\":\"sure\",\"tool_trace\":[{\"name\":\"plan\"},{\"name\":\"execute\"}]}')",
+      "Bash(curl -s -i -X POST http://localhost:8000/api/insights/generate -H \"content-type: application/json\" -d '{\"message_id\":\"x\"}')",
+      "Bash(node -e \"const t=require\\('fs'\\).readFileSync\\('src/components/ReviewPanel/MessageEvalCard.jsx','utf8'\\); require\\('@babel/parser'\\).parse\\(t,{sourceType:'module',plugins:['jsx']}\\); console.log\\('parse ok'\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\); const p=require\\('@babel/parser'\\); for \\(const f of ['src/components/ReviewPanel/AgentTypeSelector.jsx','src/components/ReviewPanel/PillarScorecard.jsx','src/components/ReviewPanel/InsightsPanel.jsx']\\) {p.parse\\(fs.readFileSync\\(f,'utf8'\\),{sourceType:'module',plugins:['jsx']}\\); console.log\\('parse ok', f\\);}\")",
+      "Bash(node -e \"const fs=require\\('fs'\\); const p=require\\('@babel/parser'\\); for \\(const f of ['src/App.jsx','src/components/Agents/AgentsPage.jsx','src/components/EvalSets/EvalSetDetailPage.jsx','src/components/ReviewPanel/MessageEvalCard.jsx']\\) {p.parse\\(fs.readFileSync\\(f,'utf8'\\),{sourceType:'module',plugins:['jsx']}\\); console.log\\('parse ok', f\\);}\")",
+      "Bash(curl -s \"http://localhost:3000/src/components/Agents/AgentsPage.jsx\")",
+      "Bash(curl -s \"http://localhost:3000/src/components/ReviewPanel/InsightsPanel.jsx\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('backend/api/insights.py'\\).read\\(\\)\\); ast.parse\\(open\\('backend/checks/judge/judge_v2.py'\\).read\\(\\)\\); print\\('ast ok'\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\); const p=require\\('@babel/parser'\\); for \\(const f of ['src/components/ReviewPanel/MessageEvalCard.jsx','src/components/ReviewPanel/InsightsPanel.jsx']\\) {p.parse\\(fs.readFileSync\\(f,'utf8'\\),{sourceType:'module',plugins:['jsx']}\\); console.log\\('parse ok', f\\);}\")",
+      "Bash(curl -s -i http://localhost:8000/api/agents)",
+      "Bash(git check-ignore *)",
+      "Bash(git add *)"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+# EvalKit configuration file (template).
+# Copy this file to `evalkit.config.yaml` and edit the values below.
+# Every deployment-specific value lives in this file — no code changes required.
+#
+# Environment-variable substitution: anywhere a string is expected you may use
+#   ${VAR_NAME}              — required at startup
+#   ${VAR_NAME:-default}     — optional with a fallback
+# This is the recommended way to keep secrets out of YAML committed to git.
+
+# -----------------------------------------------------------------------------
+# Platform: where your conversational-agent logs come from.
+# -----------------------------------------------------------------------------
+platform:
+  # Display name shown in the UI header.
+  name: "My Platform"
+
+  # Base URL for all platform API calls. No trailing slash.
+  base_url: "https://api.example.com"
+
+  # Auth style used by your platform API.
+  #   type: bearer   — sends "Authorization: Bearer <token>".
+  #   type: api_key  — sends "<header_name>: <value>".
+  #   type: basic    — sends HTTP Basic Auth using username+password.
+  #   type: cookie   — sends the named cookie with each request.
+  auth:
+    type: "bearer"
+    token: "REPLACE_ME"
+    # For type=api_key, use:
+    # header_name: "X-API-Key"
+    # value: "REPLACE_ME"
+    # For type=basic:
+    # username: "REPLACE_ME"
+    # password: "REPLACE_ME"
+    # For type=cookie:
+    # name: "session"
+    # value: "REPLACE_ME"
+
+  # Pagination style your messages endpoint uses.
+  #   type: offset    — query params `offset` and `limit`.
+  #   type: page      — query params `page` and `page_size`.
+  #   type: cursor    — query param `cursor`; response has `next_cursor`.
+  #   type: next_url  — response contains a full URL for the next page.
+  pagination:
+    type: "page"
+    page_param: "page"
+    page_size_param: "page_size"
+    page_size: 25
+    total_count_path: "pagination.total_count"   # dotted path in response
+
+  # Endpoints relative to base_url. All are required unless marked optional.
+  endpoints:
+    messages: "/v1/messages"
+    # Optional: per-session endpoint. If null, EvalKit reconstructs sessions by
+    # grouping messages from /messages by session_id.
+    session_by_id: null
+    # Attachment URL allow-list. Only URLs whose prefix is in this list will be
+    # proxied by GET /api/attachments.
+    attachments_allowlist:
+      - "https://cdn.example.com/"
+      - "https://files.example.com/"
+
+  # Field mapping: for each normalized field, give the dotted path in the raw
+  # message object returned by your platform.
+  schema_map:
+    id: "id"
+    session_id: "conversation_id"
+    user_id: "user.id"
+    agent_name: "agent.name"
+    timestamp: "created_at"
+    user_input: "input.text"
+    agent_output: "output"
+    # output_type can be:
+    #   a dotted path to a literal string field in the raw message, OR
+    #   { literal: text } to force one type, OR
+    #   { infer_from: <dotted path>, mapping: {text: text, image: image_2d, ...} }
+    output_type:
+      infer_from: "output.kind"
+      mapping:
+        text: "text"
+        image: "image_2d"
+        model_3d: "model_3d"
+    # Optional dotted path to attachments array; null if absent.
+    attachments: "attachments"
+    # If true, any raw field NOT mapped above is preserved under `metadata`.
+    metadata_passthrough: true
+
+  # Optional enrichment joins. Each entry calls a secondary endpoint per message
+  # and merges the result into `metadata`.
+  enrichment:
+    - name: "token_usage"
+      endpoint: "/v1/usage/{message_id}"
+      key_field: "message_id"
+      join_on: "id"
+      on_failure: "warn"   # warn | skip
+
+# -----------------------------------------------------------------------------
+# Storage: where annotated eval entries are persisted.
+# -----------------------------------------------------------------------------
+storage:
+  # provider: sqlite (default, zero-dependency) | postgres (opt-in).
+  provider: "sqlite"
+  sqlite:
+    path: "/app/data/evalkit.db"
+  postgres:
+    # Full asyncpg DSN, e.g. postgres://user:pass@host:5432/evalkit
+    dsn: "postgres://evalkit:evalkit@postgres:5432/evalkit"
+
+# -----------------------------------------------------------------------------
+# LLM: optional. When disabled, the Auto-Analyze button does not appear in UI.
+# -----------------------------------------------------------------------------
+llm:
+  enabled: false
+  # provider: azure_anthropic | openai | ollama
+  provider: "openai"
+  system_prompt: |
+    You are reviewing an AI agent's conversation. Produce:
+    1. A short session summary.
+    2. For each selected message, a suggested ideal agent response.
+  azure_anthropic:
+    endpoint: "https://your-azure-resource.cognitiveservices.azure.com/..."
+    api_key: "REPLACE_ME"
+    model: "claude-opus-4-7"
+    anthropic_version: "2023-06-01"
+    timeout_seconds: 60
+  openai:
+    api_key: "REPLACE_ME"
+    model: "gpt-4o-mini"
+    timeout_seconds: 60
+  ollama:
+    endpoint: "http://host.docker.internal:11434"
+    model: "llama3.1"
+    timeout_seconds: 120
+
+# -----------------------------------------------------------------------------
+# Auth: basic auth is ON by default. Disabling requires an explicit flag and
+# triggers a startup WARN log and a persistent UI banner.
+# -----------------------------------------------------------------------------
+auth:
+  enabled: true
+  # Passwords are stored as bcrypt hashes. Generate one with:
+  #   python -c "import bcrypt; print(bcrypt.hashpw(b'your-pw', bcrypt.gensalt()).decode())"
+  users:
+    - username: "reviewer"
+      password_hash: "$2b$12$REPLACE_ME_WITH_REAL_BCRYPT_HASH"
+
+# -----------------------------------------------------------------------------
+# UI: display-only settings.
+# -----------------------------------------------------------------------------
+ui:
+  platform_display_name: "My Platform"

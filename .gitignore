@@ -1,0 +1,49 @@
+# User config (keep only the example in git)
+evalkit.config.yaml
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Local data
+data/
+*.db
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / agent
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Probe/scratch outputs
+.smoke.json
+.export.json
+.index.html
+.judge_probe.json
+.live_sessions.json
+.proxy_check.json
+.sample_messages.json
+.cfg.json
+.entry.json
+.judge.json
+.legacy.json
+.patch.json
+.pb.json
+.pb_list.json
+.pb_preview.json
+notes.txt

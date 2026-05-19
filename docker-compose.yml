@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    volumes:
+      - ./evalkit.config.yaml:/app/evalkit.config.yaml:ro
+      - evalkit_data:/app/data
+    ports:
+      - "8000:8000"
+    # Compose auto-loads `.env` from the project root and substitutes
+    # `${VAR}` references below. Anything unset stays unset and the YAML
+    # config falls back to its `${VAR:-default}` if one is provided.
+    environment:
+      EVALKIT_CONFIG: /app/evalkit.config.yaml
+      # Platform credentials (consumed by ${...} substitutions in evalkit.config.yaml)
+      SKETCHUP_API_USER: ${SKETCHUP_API_USER:-}
+      SKETCHUP_API_PASSWORD: ${SKETCHUP_API_PASSWORD:-}
+      # Judge LLM credentials
+      AZURE_CLAUDE_ENDPOINT: ${AZURE_CLAUDE_ENDPOINT:-}
+      AZURE_CLAUDE_API_KEY: ${AZURE_CLAUDE_API_KEY:-}
+      AZURE_CLAUDE_DEPLOYMENT: ${AZURE_CLAUDE_DEPLOYMENT:-}
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  # Named volume — survives `docker compose down`. To wipe, use
+  # `docker compose down -v`.
+  evalkit_data:
